@@ -20,9 +20,9 @@ pipeline{
         bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
       }
     }
-    stage('4.Pull the Image to Registry'){
+    stage('4.Push the Image to Registry'){
       steps{
-        bat "docker pull ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+        bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
       }
     }
   }
