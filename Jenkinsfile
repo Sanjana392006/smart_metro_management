@@ -1,8 +1,8 @@
 pipeline{
   agent any
   environment{
-    "REGISTRY"="localhost:5000"
-    "IMAGE_NAME"="abh-app"
+    REGISTRY = "localhost:5000"
+    IMAGE_NAME = "abh-app"
   }
   stages{
     stage('1. Checkout Code'){
@@ -25,6 +25,7 @@ pipeline{
         bat "docker pull ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
       }
     }
+  }
     post{
       success{
         echo "pipeline Success Image${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in registry "
